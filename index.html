@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gritty Contracting — New Starter Onboarding</title>
+<style>
+  .demo-ribbon{
+    background:#ffb020;
+    color:#201400;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:0.02em;
+    padding:8px 12px;
+  }
+  :root{
+    --black:#0d0d0d;
+    --near-black:#161616;
+    --panel:#1c1c1c;
+    --panel-2:#222222;
+    --line:#333333;
+    --line-soft:#2a2a2a;
+    --white:#f5f5f3;
+    --muted:#9a9a96;
+    --muted-2:#6b6b67;
+    --accent:#e8e8e4;
+    --error:#d96b6b;
+    --error-bg:#2a1a1a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--white);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.5;
+  }
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    margin:0 auto;
+    padding:0 20px 100px;
+  }
+
+  /* Header */
+  header{
+    padding:36px 0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    border-bottom:3px solid var(--white);
+    margin-bottom:28px;
+  }
+  header img{
+    height:54px;
+    background:var(--white);
+    padding:8px 14px;
+    display:block;
+  }
+  .doc-title{text-align:right;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:11px;
+    color:var(--muted);
+    margin:0 0 6px;
+    font-weight:bold;
+  }
+  h1{
+    font-size:22px;
+    margin:0;
+    text-transform:uppercase;
+    font-weight:bold;
+  }
+
+  /* Progress */
+  .progress-wrap{margin-bottom:32px;}
+  .progress-label{
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .progress-label .is-complete{
+    color:#4caf50;
+    font-weight:bold;
+    font-size:14px;
+  }
+  .progress-track{
+    height:6px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--white);
+    transition:width 0.3s ease;
+  }
+  .step-dots{
+    display:flex;
+    justify-content:space-between;
+    margin-top:12px;
+  }
+  .step-dot{
+    font-size:10.5px;
+    color:var(--muted-2);
+    text-align:center;
+    flex:1;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .step-dot.active{color:var(--white);font-weight:bold;}
+  .step-dot.done{color:var(--accent);}
+
+  /* Step panels */
+  .step{display:none;}
+  .step.active{display:block;animation:fadein 0.25s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .step-head{margin-bottom:24px;}
+  .step-num{
+    font-size:12px;
+    font-weight:bold;
+    color:var(--black);
+    background:var(--white);
+    padding:3px 9px;
+    letter-spacing:0.04em;
+    display:inline-block;
+    margin-bottom:14px;
+  }
+  .step-head h2{
+    font-size:21px;
+    margin:0 0 8px;
+    text-transform:uppercase;
+    font-weight:bold;
+    letter-spacing:0.02em;
+  }
+  .step-intro{
+    font-size:14px;
+    color:var(--muted);
+    margin:0;
+    max-width:560px;
+  }
+
+  /* Form elements */
+  .field-group{margin-bottom:22px;}
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  label{
+    display:block;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--muted);
+    margin-bottom:7px;
+    font-weight:bold;
+  }
+  label .opt{
+    text-transform:none;
+    font-weight:normal;
+    color:var(--muted-2);
+    letter-spacing:normal;
+    font-size:11.5px;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], textarea, select{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--white);
+    padding:11px 13px;
+    font-size:14.5px;
+    font-family:inherit;
+  }
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--white);
+  }
+  textarea{resize:vertical;min-height:80px;}
+  ::placeholder{color:var(--muted-2);}
+
+  /* Checkboxes — explicit custom rendering, since iOS Safari and some mobile
+     browsers render native checkboxes with no visible box/tick at all and
+     don't honour accent-color, making it look like taps aren't registering. */
+  input[type="checkbox"]{
+    -webkit-appearance:none;
+    appearance:none;
+    background:var(--panel);
+    border:1px solid var(--line);
+    flex-shrink:0;
+    position:relative;
+    cursor:pointer;
+  }
+  input[type="checkbox"]:checked{
+    background:var(--white);
+    border-color:var(--white);
+  }
+  input[type="checkbox"]:checked::after{
+    content:'';
+    position:absolute;
+    left:30%;
+    top:12%;
+    width:28%;
+    height:55%;
+    border:solid var(--black);
+    border-width:0 3px 3px 0;
+    transform:rotate(45deg);
+  }
+
+  /* Radio buttons — same issue as checkboxes above. This only affects the
+     bare matrix-table radios; the Yes/No button-style ones below hide their
+     native input entirely (opacity:0) and show state via the sibling .yn-btn
+     span instead, so they're unaffected by this rule either way. */
+  input[type="radio"]{
+    -webkit-appearance:none;
+    appearance:none;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:50%;
+    flex-shrink:0;
+    position:relative;
+    cursor:pointer;
+  }
+  input[type="radio"]:checked{
+    background:var(--white);
+    border-color:var(--white);
+  }
+  input[type="radio"]:checked::after{
+    content:'';
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:40%;
+    height:40%;
+    background:var(--black);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+  }
+
+  /* Radio (yes/no) groups */
+  .yn-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:4px;
+  }
+  .yn-option{
+    flex:1;
+    position:relative;
+  }
+  .yn-option input{
+    position:absolute;
+    opacity:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    cursor:pointer;
+  }
+  .yn-option .yn-btn{
+    display:block;
+    text-align:center;
+    padding:10px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    font-size:13px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    pointer-events:none;
+  }
+  .yn-option input:checked + .yn-btn{
+    background:var(--white);
+    color:var(--black);
+    border-color:var(--white);
+  }
+
+  /* Health matrix table */
+  .matrix{
+    border:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .matrix-row{
+    display:grid;
+    grid-template-columns:1fr 76px 76px;
+    border-bottom:1px solid var(--line-soft);
+    align-items:center;
+  }
+  .matrix-row:last-child{border-bottom:none;}
+  .matrix-row.head{
+    background:var(--panel-2);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--muted);
+    font-weight:bold;
+  }
+  .matrix-row > div{
+    padding:11px 12px;
+    font-size:13.5px;
+    color:var(--accent);
+  }
+  .matrix-row .yn-cell{
+    text-align:center;
+    padding:8px;
+    border-left:1px solid var(--line-soft);
+  }
+  .matrix-row .yn-cell label{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin:0;
+    cursor:pointer;
+  }
+  .matrix-row .yn-cell input{
+    width:18px;
+    height:18px;
+    cursor:pointer;
+  }
+
+  /* Inline policy document content */
+  .doc-content{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .doc-content p{
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.6;
+    margin:0 0 14px;
+  }
+  .doc-content p:last-child{margin-bottom:0;}
+  .doc-content h4{
+    font-size:13.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--accent);
+    font-weight:bold;
+    margin:22px 0 12px;
+  }
+  .doc-content h4:first-child{margin-top:0;}
+  .doc-content h5{
+    font-size:13.5px;
+    color:var(--accent);
+    font-weight:bold;
+    margin:18px 0 8px;
+  }
+  .doc-content h5:first-child{margin-top:0;}
+  .doc-content ul{
+    margin:0 0 14px;
+    padding-left:20px;
+  }
+  .doc-content ul:last-child{margin-bottom:0;}
+  .doc-content li{
+    font-size:13.5px;
+    color:var(--accent);
+    line-height:1.55;
+    margin-bottom:9px;
+  }
+  .doc-content .score-table{
+    border:1px solid var(--line);
+    margin-top:4px;
+  }
+  .doc-content .score-row{
+    display:grid;
+    grid-template-columns:96px 70px 1fr;
+    gap:8px;
+    border-bottom:1px solid var(--line-soft);
+    padding:10px 12px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .doc-content .score-row:last-child{border-bottom:none;}
+  .doc-content .score-row strong{color:var(--white);}
+
+  /* Matrix "none apply" shortcut */
+  .matrix-none-toggle{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:11px 14px;
+    margin-bottom:14px;
+    font-size:13.5px;
+    color:var(--accent);
+    cursor:pointer;
+  }
+  .matrix-none-toggle input{
+    width:18px;
+    height:18px;
+    accent-color:var(--white);
+    flex-shrink:0;
+    cursor:pointer;
+  }
+
+  /* Declaration block */
+  .declaration-text{
+    background:var(--panel);
+    border-left:4px solid var(--white);
+    padding:18px 20px;
+    font-size:13.5px;
+    color:var(--accent);
+    margin-bottom:24px;
+  }
+  .declaration-text p{margin:0 0 10px;}
+  .declaration-text p:last-child{margin-bottom:0;}
+
+  /* Signature pad */
+  .sig-wrap{margin-bottom:22px;}
+  .sig-pad-frame{
+    border:1px dashed var(--muted-2);
+    background:#0a0a0a;
+    position:relative;
+  }
+  canvas{
+    display:block;
+    width:100%;
+    height:160px;
+    touch-action:none;
+    cursor:crosshair;
+  }
+  .sig-controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+  }
+  .sig-hint{font-size:12px;color:var(--muted-2);}
+  .sig-clear{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:6px 12px;
+    cursor:pointer;
+  }
+  .sig-clear:hover{border-color:var(--white);color:var(--white);}
+
+  /* Conditional detail box */
+  .detail-box{
+    display:none;
+    margin-top:10px;
+    padding-left:0;
+  }
+  .detail-box.show{display:block;}
+
+  /* Error states */
+  .field-error{
+    font-size:12px;
+    color:var(--error);
+    margin-top:6px;
+    display:none;
+  }
+  .field-group.error input,
+  .field-group.error textarea,
+  .field-group.error select{
+    border-color:var(--error);
+  }
+  .field-group.error .field-error{display:block;}
+  .field-error.show{display:block;margin-bottom:14px;}
+
+  .matrix.error{border-color:var(--error);}
+  .matrix-row.error{background:var(--error-bg);}
+  .matrix-row.error > div:first-child{color:var(--white);}
+
+  /* Section banner */
+  .section-banner{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:26px;
+    line-height:1.6;
+  }
+  .section-banner strong{color:var(--accent);}
+
+  /* Nav buttons */
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid var(--line-soft);
+  }
+  .btn{
+    display:inline-block;
+    font-family:inherit;
+    font-size:13.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:bold;
+    padding:13px 28px;
+    cursor:pointer;
+    border:none;
+    text-decoration:none;
+  }
+  .btn-primary{
+    background:var(--white);
+    color:var(--black);
+  }
+  .btn-primary:hover{background:var(--accent);}
+  .btn-secondary{
+    background:transparent;
+    color:var(--muted);
+    border:1px solid var(--line);
+  }
+  .btn-secondary:hover{color:var(--white);border-color:var(--white);}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .nav-spacer{flex:1;}
+
+  /* Review step */
+  .review-section{
+    margin-bottom:28px;
+    border:1px solid var(--line);
+  }
+  .review-head{
+    background:var(--panel-2);
+    padding:12px 16px;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    font-weight:bold;
+    color:var(--accent);
+  }
+  .review-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    padding:10px 16px;
+    border-top:1px solid var(--line-soft);
+    font-size:13.5px;
+  }
+  .review-row .rk{color:var(--muted);}
+  .review-row .rv{color:var(--accent);word-break:break-word;}
+  .review-sig-img{max-height:60px;background:#0a0a0a;border:1px solid var(--line);padding:4px;}
+
+  /* Final / success screen */
+  .success-screen{
+    text-align:center;
+    padding:60px 20px;
+  }
+  .success-screen h2{font-size:24px;margin-bottom:14px;}
+  .success-screen p{color:var(--muted);font-size:14.5px;max-width:440px;margin:0 auto;}
+  .success-actions{margin-top:32px;}
+  .success-hint{margin-top:10px !important;font-size:12.5px;color:var(--muted-2) !important;}
+
+  /* Welcome message — dusk sky banner */
+  .sky-banner{
+    position:relative;
+    overflow:hidden;
+    padding:40px 24px 32px;
+    margin:0 auto 28px;
+    max-width:560px;
+    border:3px solid var(--white);
+  }
+  .sky-illustration{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+  }
+  .sky-banner h2, .sky-banner p{
+    position:relative;
+    z-index:2;
+    color:#fff !important;
+    text-shadow:0 2px 5px rgba(0,0,0,0.55);
+  }
+  .sky-star{animation:star-twinkle 1.8s ease-in-out infinite;}
+  @keyframes star-twinkle{
+    0%, 100%{opacity:0.25;}
+    50%{opacity:1;}
+  }
+  .sky-cloud{animation:cloud-drift 9s ease-in-out infinite;}
+  .sky-cloud-1{animation-duration:10s;}
+  .sky-cloud-2{animation-duration:8s;animation-delay:-2s;}
+  .sky-cloud-3{animation-duration:12s;animation-delay:-4s;}
+  .sky-cloud-4{animation-duration:9s;animation-delay:-1s;}
+  @keyframes cloud-drift{
+    0%, 100%{transform:translateX(0);}
+    50%{transform:translateX(14px);}
+  }
+
+  /* Step-advance confetti */
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1500;
+    overflow:hidden;
+  }
+  .confetti-piece{
+    position:absolute;
+    top:-20px;
+    opacity:0;
+    animation-name:confetti-fall;
+    animation-timing-function:ease-in;
+    animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fall{
+    0%{opacity:0;transform:translateY(0) rotate(0deg);}
+    10%{opacity:1;}
+    100%{opacity:0;transform:translateY(75vh) rotate(540deg);}
+  }
+
+  /* Submit sparkles */
+  .sparkle-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .sparkle{
+    position:absolute;
+    opacity:0;
+    animation:
+      sparkle-in 500ms ease-out forwards,
+      sparkle-twinkle 1.8s ease-in-out infinite,
+      sparkle-rainbow 4s linear infinite;
+  }
+  @keyframes sparkle-in{
+    0%{opacity:0;transform:scale(0) rotate(0deg);}
+    100%{opacity:1;transform:scale(1) rotate(60deg);}
+  }
+  @keyframes sparkle-twinkle{
+    0%, 100%{opacity:0.55;transform:scale(0.85) rotate(60deg);}
+    50%{opacity:1;transform:scale(1.2) rotate(80deg);}
+  }
+  @keyframes sparkle-rainbow{
+    0%{filter:hue-rotate(0deg);}
+    100%{filter:hue-rotate(360deg);}
+  }
+
+  .success-docs{
+    margin-top:36px;
+    padding-top:28px;
+    border-top:1px solid var(--line-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .success-docs-label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--muted-2);
+    margin:0 0 4px;
+    max-width:none;
+  }
+  .success-docs .btn{
+    width:100%;
+    max-width:380px;
+    margin:0;
+  }
+
+  .success-contacts{
+    margin-top:36px;
+    padding:28px 24px;
+    background:var(--panel);
+    border:1px solid var(--white);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .success-contacts-intro{
+    font-size:15px !important;
+    color:var(--accent) !important;
+    font-weight:bold;
+    max-width:460px !important;
+    margin:0 0 6px !important;
+  }
+  .success-contacts-intro a{color:var(--white);text-decoration:underline;}
+  .success-contacts .btn{
+    width:100%;
+    max-width:380px;
+    margin:0;
+  }
+
+  footer{
+    margin-top:48px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--muted-2);
+    text-align:center;
+  }
+
+  @media(max-width:600px){
+    header{flex-direction:column;align-items:flex-start;}
+    .doc-title{text-align:left;}
+    .field-row{grid-template-columns:1fr;}
+    .matrix-row{grid-template-columns:1fr 60px 60px;}
+    .review-row{grid-template-columns:1fr;gap:4px;}
+    .doc-content .score-row{grid-template-columns:1fr;gap:2px;}
+  }
+</style>
+</head>
+<body>
+<div class="demo-ribbon">PORTFOLIO DEMO — a real client build, shown here with submission disabled. No data leaves your browser.</div>
+<div class="wrap">
+
+  <header>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABACAYAAABfuzgrAAACPklEQVR42u3d3Y6DIBBAYW18/1dmL7YmTVNa5R/9ztXebEXgOAxKZl2WJSwAPvLQBUCcbf8jhLDqDuCfdV2DCAJYYgEEAermILE1GHAHYjm4CAJYYgEEAQgCEAQYhK1Utt+KfXdt5HbM0MbW7TjShtyd01/XSPl9EQTNJPk1QXNEriEHQdAtqpWUpJYcBMH0ktSUgyCYWpLaciQl6bUaMmo7ctbFKe2JXS/n3kZpx9nkPYSwxq7XQg4RBFNGklZyEATTSdJSDoJgKklay0EQTCVJjzx4q3Wztd7efusI5+qvIcnZcay5SSSCYOpIUnsHlSCYVpIWrxcIgiklafXujSBAjyS99qfLOddt8ek1rsGlIsjRSW3ywxIrU5IjL6ZAkFtLAtw+SRdJUD1Jn30Cpby9hQgikogkBNEFchIQ5JQkvz6IFEkIAoAg40USy7zB5sHyrHL7PtgGCnciNv9FEMASCyAIQBCAIMAgbEezekAEAUAQgCAAQQCCAN1IOlFYojpQqTJcsUquZyq8lm7LCL8zYlvOtvvTmLYei+Qjt6W2gb+VUU6RtkQRyJwjuKUqM5Xql9xxev3/1keTc69Xoq3bcgH2jtg/Ue/5DqfUV9B3/5p6L7+WO56pJdwuJUisU3tNsldhS0W1Hk/wK0iSe4zjccVO7fkE/lQurHThy7tFkp73vdUYqDO216pM26tD3592pZYKvZYYI0WSHg+T6IlC4M44UQjcMQcBCAIQBCAIMHayvjx3sQCIIMAp/gBwF5+4TKJllAAAAABJRU5ErkJggg==" alt="Gritty Contracting">
+    <div class="doc-title">
+      <p class="eyebrow">New starter onboarding</p>
+      <h1>Onboarding form</h1>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">Step 1 of 5</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <form id="onboardingForm" novalidate>
+
+    <!-- STEP 1: Personal details -->
+    <section class="step active" data-step="1">
+      <div class="step-head">
+        <span class="step-num">01</span>
+        <h2>Personal details</h2>
+        <p class="step-intro">Your basic contact information. This is used for our own records — your tax, super, and bank details are handled separately through the Xonboard invite you've received.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>First name</label>
+          <input type="text" name="firstName">
+          <div class="field-error">Please enter your first name.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Last name</label>
+          <input type="text" name="lastName">
+          <div class="field-error">Please enter your last name.</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>Date of birth</label>
+          <input type="date" name="dob">
+          <div class="field-error">Please enter your date of birth.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Mobile</label>
+          <input type="tel" name="mobile" placeholder="04XX XXX XXX">
+          <div class="field-error">Please enter your mobile number.</div>
+        </div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Street address</label>
+        <input type="text" name="address" placeholder="Street address">
+        <div class="field-error">Please enter your address.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>City / town</label>
+          <input type="text" name="city">
+          <div class="field-error">Please enter your city or town.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Postcode</label>
+          <input type="text" name="postcode" inputmode="numeric">
+          <div class="field-error">Please enter your postcode.</div>
+        </div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Email</label>
+        <input type="email" name="email">
+        <div class="field-error">Please enter a valid email address.</div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Emergency contact -->
+    <section class="step" data-step="2">
+      <div class="step-head">
+        <span class="step-num">02</span>
+        <h2>Emergency contact</h2>
+        <p class="step-intro">Who should we contact on your behalf in an emergency.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>First name</label>
+          <input type="text" name="ecFirstName">
+          <div class="field-error">Please enter a first name.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Last name</label>
+          <input type="text" name="ecLastName">
+          <div class="field-error">Please enter a last name.</div>
+        </div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Relationship to you</label>
+        <input type="text" name="ecRelationship" placeholder="e.g. Partner, Parent, Sibling">
+        <div class="field-error">Please enter their relationship to you.</div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Mobile</label>
+        <input type="tel" name="ecMobile" placeholder="04XX XXX XXX">
+        <div class="field-error">Please enter their mobile number.</div>
+      </div>
+
+      <div class="field-group">
+        <label>Address <span class="opt">(optional)</span></label>
+        <input type="text" name="ecAddress">
+      </div>
+
+      <div class="field-group">
+        <label>Email <span class="opt">(optional)</span></label>
+        <input type="email" name="ecEmail">
+      </div>
+    </section>
+
+    <!-- STEP 3: Pre-employment health declaration -->
+    <section class="step" data-step="3">
+      <div class="step-head">
+        <span class="step-num">03</span>
+        <h2>Pre-employment health declaration</h2>
+        <p class="step-intro">This helps Gritty Contracting make sure you're not placed into tasks that could cause harm. It is not used to deny employment based on disability, illness or injury.</p>
+      </div>
+
+      <div class="section-banner">
+        <strong>Privacy:</strong> All details on this form are treated confidentially and kept securely on your personnel file. If employment doesn't proceed, related documents are retained for six months and then destroyed.
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>Height (cm)</label>
+          <input type="number" name="height">
+          <div class="field-error">Please enter your height.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Weight (kg)</label>
+          <input type="number" name="weight">
+          <div class="field-error">Please enter your weight.</div>
+        </div>
+      </div>
+
+      <div class="field-group" data-required data-yn="capacity">
+        <label>Are you aware of any circumstances regarding your health or capacity to work that would interfere with your ability to perform the duties of the position? <span class="opt">(includes existing/exposure to infectious disease, or regular medication/treatment)</span></label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="capacityYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="capacityYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+        <div class="detail-box" data-detail-for="capacityYN">
+          <textarea name="capacityDetail" placeholder="Please provide details"></textarea>
+        </div>
+      </div>
+
+      <div class="field-group" data-required data-yn="existingCondition" data-detail-required>
+        <label>Do you have an existing or pre-existing injury or condition? <span class="opt">(existing = still receiving treatment; pre-existing = present but not currently treated)</span></label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="existingConditionYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="existingConditionYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question. If you answered Yes, please also provide details below.</div>
+        <div class="detail-box" data-detail-for="existingConditionYN">
+          <textarea name="existingConditionDetail" placeholder="Please provide details"></textarea>
+        </div>
+      </div>
+
+      <div class="field-group" data-required data-yn="medication" data-detail-required>
+        <label>Are you required to take medication which may affect your ability to perform your duties, your attendance at work, or pose a risk to your health and safety or that of others?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="medicationYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="medicationYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question. If you answered Yes, please also provide details below.</div>
+        <div class="detail-box" data-detail-for="medicationYN">
+          <textarea name="medicationDetail" placeholder="Please provide details"></textarea>
+        </div>
+      </div>
+
+      <label style="margin-bottom:10px;display:block;">Do you suffer, or have you ever suffered, from any of the following?</label>
+      <label class="matrix-none-toggle">
+        <input type="checkbox" id="condNoneToggle">
+        None of the below apply to me
+      </label>
+      <div class="matrix" id="healthMatrix" data-required data-matrix-name="cond">
+        <div class="matrix-row head">
+          <div>Condition</div>
+          <div class="yn-cell">Yes</div>
+          <div class="yn-cell">No</div>
+        </div>
+      </div>
+      <div class="field-error" id="healthMatrixError">Please answer every item above, or tick "None of the below apply to me".</div>
+      <div class="field-group" id="healthDetailGroup" data-detail-required-if="cond" style="margin-top:4px;">
+        <label>If you answered yes to any of the above, please provide details</label>
+        <textarea name="conditionsDetail"></textarea>
+        <div class="field-error">Please provide details, since you answered Yes to at least one item above.</div>
+      </div>
+
+      <label style="margin-bottom:10px;display:block;">Do you have difficulty with any of the following?</label>
+      <label class="matrix-none-toggle">
+        <input type="checkbox" id="diffNoneToggle">
+        None of the below apply to me
+      </label>
+      <div class="matrix" id="difficultyMatrix" data-required data-matrix-name="diff">
+        <div class="matrix-row head">
+          <div>Activity</div>
+          <div class="yn-cell">Yes</div>
+          <div class="yn-cell">No</div>
+        </div>
+      </div>
+      <div class="field-error" id="difficultyMatrixError">Please answer every item above, or tick "None of the below apply to me".</div>
+      <div class="field-group" id="difficultyDetailGroup" data-detail-required-if="diff" style="margin-top:4px;">
+        <label>If you answered yes to any of the above, please provide details</label>
+        <textarea name="difficultiesDetail"></textarea>
+        <div class="field-error">Please provide details, since you answered Yes to at least one item above.</div>
+      </div>
+
+      <div class="declaration-text">
+        <p>I declare that the contents of this form are true and correct in every particular, made conscientiously believing the same to be true, and I am aware that making a false declaration may be grounds for termination of employment.</p>
+        <p>The information stated is true and complete to the best of my knowledge and no information concerning my past or present state of health has been withheld.</p>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Full name (typed, as your declaration)</label>
+        <input type="text" name="healthDeclName">
+        <div class="field-error">Please type your full name.</div>
+      </div>
+
+      <div class="sig-wrap" data-required data-sig="healthSig">
+        <label>Signature</label>
+        <div class="sig-pad-frame"><canvas data-sig-canvas="healthSig"></canvas></div>
+        <div class="sig-controls">
+          <span class="sig-hint">Sign with your mouse, finger, or stylus</span>
+          <button type="button" class="sig-clear" data-clear-for="healthSig">Clear</button>
+        </div>
+        <div class="field-error">Please provide your signature.</div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Date</label>
+        <input type="date" name="healthDeclDate">
+        <div class="field-error">Please select a date.</div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Motor vehicle driver declaration -->
+    <section class="step" data-step="4">
+      <div class="step-head">
+        <span class="step-num">04</span>
+        <h2>Motor vehicle driver declaration</h2>
+        <p class="step-intro">Motor vehicles are considered a workplace under OH&amp;S legislation. This form helps Gritty Contracting meet its safety commitments around vehicle use for work purposes.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>Surname</label>
+          <input type="text" name="dlSurname">
+          <div class="field-error">Please enter your surname.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Given name(s)</label>
+          <input type="text" name="dlGivenName">
+          <div class="field-error">Please enter your given name(s).</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>Driver's licence number</label>
+          <input type="text" name="dlNumber">
+          <div class="field-error">Please enter your licence number.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>Licence class</label>
+          <input type="text" name="dlClass" placeholder="e.g. C, LR, MR, HR">
+          <div class="field-error">Please enter your licence class.</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group" data-required>
+          <label>Expiry date</label>
+          <input type="date" name="dlExpiry">
+          <div class="field-error">Please enter your licence expiry date.</div>
+        </div>
+        <div class="field-group" data-required>
+          <label>State issued</label>
+          <input type="text" name="dlState" placeholder="e.g. WA">
+          <div class="field-error">Please enter the state of issue.</div>
+        </div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Number of years licence held</label>
+        <input type="number" name="dlYearsHeld">
+        <div class="field-error">Please enter the number of years.</div>
+      </div>
+
+      <label style="margin-bottom:10px;display:block;">In the last 5 years, have you:</label>
+
+      <div class="field-group" data-required data-yn="accidentClaim" data-yn-group="driving">
+        <label>Had a motor vehicle accident or made a claim under a motor insurance policy?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="accidentClaimYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="accidentClaimYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+      </div>
+
+      <div class="field-group" data-required data-yn="claimRefused" data-yn-group="driving">
+        <label>Had an insurance claim refused?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="claimRefusedYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="claimRefusedYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+      </div>
+
+      <div class="field-group" data-required data-yn="drivingOffence" data-yn-group="driving">
+        <label>Had a driving offence, infringement, conviction (excluding parking fines), or currently have one pending?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="drivingOffenceYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="drivingOffenceYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+      </div>
+
+      <div class="field-group" data-required data-yn="licenceCancelled" data-yn-group="driving">
+        <label>Had a driver's licence or learner's permit cancelled, suspended, reduced to a lesser grade, or had special conditions imposed?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="licenceCancelledYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="licenceCancelledYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+      </div>
+
+      <div class="field-group" data-required data-yn="insuranceDeclined" data-yn-group="driving">
+        <label>Had insurance declined, cancelled, a renewal refused, or special conditions imposed (including an increase in excess) on any insurance policy?</label>
+        <div class="yn-group">
+          <label class="yn-option"><input type="radio" name="insuranceDeclinedYN" value="No"><span class="yn-btn">No</span></label>
+          <label class="yn-option"><input type="radio" name="insuranceDeclinedYN" value="Yes"><span class="yn-btn">Yes</span></label>
+        </div>
+        <div class="field-error">Please answer this question.</div>
+      </div>
+
+      <div class="field-group" data-required-if-any-yes="driving">
+        <label>If you answered yes to any of the above, please provide full details</label>
+        <textarea name="drivingDetail"></textarea>
+        <div class="field-error">Please provide details, since you answered Yes to at least one question above.</div>
+      </div>
+
+      <div class="declaration-text">
+        <p>I declare the answers and statements I have provided are true, correct and complete. I acknowledge I have read and understand the Motor Vehicle Policy.</p>
+        <p>I authorise Gritty Contracting to conduct Driver's Licence Status Enquiries on my behalf using the Department of Transport DoT Direct service.</p>
+      </div>
+
+      <div class="sig-wrap" data-required data-sig="driverSig">
+        <label>Signature</label>
+        <div class="sig-pad-frame"><canvas data-sig-canvas="driverSig"></canvas></div>
+        <div class="sig-controls">
+          <span class="sig-hint">Sign with your mouse, finger, or stylus</span>
+          <button type="button" class="sig-clear" data-clear-for="driverSig">Clear</button>
+        </div>
+        <div class="field-error">Please provide your signature.</div>
+      </div>
+
+      <div class="field-group" data-required>
+        <label>Date</label>
+        <input type="date" name="driverDeclDate">
+        <div class="field-error">Please select a date.</div>
+      </div>
+    </section>
+
+    <!-- STEP 5: Review -->
+    <section class="step" data-step="5">
+      <div class="step-head">
+        <span class="step-num">05</span>
+        <h2>Review &amp; submit</h2>
+        <p class="step-intro">Please check your answers below before submitting. You can go back to any step to make changes.</p>
+      </div>
+      <div id="reviewContainer"></div>
+
+      <div class="field-group" data-required>
+        <label style="display:flex;align-items:flex-start;gap:10px;text-transform:none;font-weight:normal;font-size:13.5px;color:var(--accent);">
+          <input type="checkbox" name="finalConfirm" style="width:18px;height:18px;margin-top:1px;accent-color:var(--white);flex-shrink:0;">
+          I confirm the information provided in this form is true and correct to the best of my knowledge.
+        </label>
+        <div class="field-error">Please confirm before submitting.</div>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section class="step" data-step="success">
+      <div class="success-screen">
+        <div class="sky-banner">
+          <svg class="sky-illustration" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">
+            <defs>
+              <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#241b4e"/>
+                <stop offset="40%" stop-color="#7a3a72"/>
+                <stop offset="70%" stop-color="#c3577a"/>
+                <stop offset="100%" stop-color="#f08a4b"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="320" height="170" fill="url(#duskSky)"/>
+
+            <g class="sky-star" style="animation-delay:0s"><rect x="30" y="18" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:0.4s"><rect x="70" y="34" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:0.8s"><rect x="110" y="14" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:1.2s"><rect x="150" y="40" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:0.2s"><rect x="190" y="20" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:1.5s"><rect x="20" y="50" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:0.6s"><rect x="290" y="46" width="3" height="3" fill="#ffffff"/></g>
+            <g class="sky-star" style="animation-delay:1s"><rect x="305" y="16" width="3" height="3" fill="#ffffff"/></g>
+
+            <circle cx="252" cy="30" r="14" fill="#fdf6e3"/>
+            <circle cx="258" cy="25" r="13" fill="url(#duskSky)"/>
+
+            <g class="sky-cloud sky-cloud-1">
+              <rect x="20" y="70" width="70" height="14" fill="#ffd9c2"/>
+              <rect x="35" y="58" width="40" height="14" fill="#ffd9c2"/>
+            </g>
+            <g class="sky-cloud sky-cloud-2">
+              <rect x="200" y="92" width="80" height="16" fill="#ffc9d9"/>
+              <rect x="222" y="78" width="44" height="16" fill="#ffc9d9"/>
+            </g>
+            <g class="sky-cloud sky-cloud-3">
+              <rect x="-10" y="124" width="100" height="20" fill="#f6a6c1"/>
+              <rect x="14" y="108" width="54" height="20" fill="#f6a6c1"/>
+            </g>
+            <g class="sky-cloud sky-cloud-4">
+              <rect x="230" y="130" width="90" height="20" fill="#f6a6c1"/>
+              <rect x="252" y="114" width="50" height="20" fill="#f6a6c1"/>
+            </g>
+          </svg>
+          <h2>Welcome to the Gritty team, legend!</h2>
+          <p>We can't wait to have you on board. Cheers for taking the time to fill out the paperwork!</p>
+        </div>
+
+        <div class="success-contacts">
+          <p class="success-contacts-intro">Save our contact details below by clicking them, or email <a href="mailto:operations@example.com">operations@example.com</a> if you have any questions.</p>
+          <button type="button" class="btn btn-primary" data-vcard
+            data-vcard-name="Sam Rivers" data-vcard-title="Operations &amp; Recruitment Coordinator"
+            data-vcard-phone="0400 000 001" data-vcard-email="operations@example.com">Sam Rivers — Operations &amp; Recruitment Coordinator</button>
+          <button type="button" class="btn btn-primary" data-vcard
+            data-vcard-name="Alex Morgan" data-vcard-title="Director"
+            data-vcard-phone="0400 000 002" data-vcard-email="director@example.com">Alex Morgan — Director</button>
+          <button type="button" class="btn btn-primary" data-vcard
+            data-vcard-name="Jordan Lee" data-vcard-title="Op's Manager"
+            data-vcard-phone="0400 000 003" data-vcard-email="opsmanager@example.com">Jordan Lee — Op's Manager</button>
+          <button type="button" class="btn btn-primary" data-vcard
+            data-vcard-name="Casey Chen" data-vcard-title="Admin / OBM"
+            data-vcard-phone="0400 000 004" data-vcard-email="admin@example.com">Casey Chen — Admin / OBM</button>
+        </div>
+
+        <div class="success-actions">
+          <button type="button" class="btn btn-secondary" id="downloadAnswersBtn">Download a PDF copy of your answers (optional)</button>
+          <p class="success-hint">Handy if you want a record of what you submitted.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-row" id="navRow">
+      <button type="button" class="btn btn-secondary" id="backBtn">Back</button>
+      <div class="nav-spacer"></div>
+      <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+      <button type="button" class="btn btn-primary" id="submitBtn" style="display:none;">Submit form</button>
+    </div>
+  </form>
+
+  <footer>Gritty Contracting — New starter onboarding</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ---------- Config ----------
+const TOTAL_STEPS = 5;
+const stepLabels = ["Personal", "Emergency contact", "Health", "Driver", "Review"];
+
+const healthConditions = [
+  "Work related injury or illness",
+  "Repetitive strain injury (RSI), OOS, tennis elbow, or tenosynovitis",
+  "Mental or nervous condition, anxiety, stress reaction or depression",
+  "Back, neck or spinal problems",
+  "Asthma or hayfever",
+  "Other allergies",
+  "Heart complaints or disease, including high blood pressure",
+  "Shortness of breath or chest pain",
+  "Epilepsy, fainting attacks or fits of any kind",
+  "Migraine or frequent headaches",
+  "Bowel, liver, gall bladder, bladder or kidney disease",
+  "Arthritis, gout, or joint/muscle/bone disorder",
+  "Coughing of blood, or blood in bowel motions or urine",
+  "Defects in sight, speech, or hearing (uncorrected by aids)",
+  "Sugar in urine or diabetes",
+  "Skin disorders (other than allergic reaction)",
+  "Infectious illness",
+  "Hernia",
+  "Other health complaints"
+];
+
+const difficultyItems = [
+  "Crouching / bending / kneeling",
+  "Sleeping",
+  "Lifting heavy weights",
+  "Standing for extended periods",
+  "Walking up stairs or using ladders",
+  "Repetitive movement of hands/arms",
+  "Working above shoulder height",
+  "Sitting for extended periods"
+];
+
+// ---------- Build dynamic matrices ----------
+function buildMatrix(containerId, items, namePrefix){
+  const container = document.getElementById(containerId);
+  items.forEach((label, i) => {
+    const row = document.createElement('div');
+    row.className = 'matrix-row';
+    row.innerHTML = `
+      <div>${label}</div>
+      <div class="yn-cell"><label><input type="radio" name="${namePrefix}_${i}" value="Yes"></label></div>
+      <div class="yn-cell"><label><input type="radio" name="${namePrefix}_${i}" value="No"></label></div>
+    `;
+    row.dataset.label = label;
+    container.appendChild(row);
+  });
+}
+buildMatrix('healthMatrix', healthConditions, 'cond');
+buildMatrix('difficultyMatrix', difficultyItems, 'diff');
+
+// ---------- "None of the below apply" shortcuts ----------
+function setupNoneToggle(toggleId, matrixId, detailGroupId, namePrefix, items){
+  const toggle = document.getElementById(toggleId);
+  const matrix = document.getElementById(matrixId);
+  const detailGroup = document.getElementById(detailGroupId);
+
+  toggle.addEventListener('change', () => {
+    if (toggle.checked){
+      items.forEach((_, i) => {
+        const noRadio = document.querySelector(`input[name="${namePrefix}_${i}"][value="No"]`);
+        if (noRadio) noRadio.checked = true;
+      });
+      matrix.style.display = 'none';
+      detailGroup.style.display = 'none';
+    } else {
+      matrix.style.display = '';
+      detailGroup.style.display = '';
+    }
+  });
+}
+setupNoneToggle('condNoneToggle', 'healthMatrix', 'healthDetailGroup', 'cond', healthConditions);
+setupNoneToggle('diffNoneToggle', 'difficultyMatrix', 'difficultyDetailGroup', 'diff', difficultyItems);
+
+// ---------- Conditional detail boxes (Yes/No -> show textarea) ----------
+document.querySelectorAll('[data-yn]').forEach(group => {
+  const ynName = group.dataset.yn;
+  const radios = group.querySelectorAll(`input[type="radio"]`);
+  radios.forEach(r => {
+    r.addEventListener('change', () => {
+      const detailBox = group.querySelector(`[data-detail-for="${r.name}"]`) ||
+                         document.querySelector(`[data-detail-for="${r.name}"]`);
+      if (detailBox){
+        if (r.value === 'Yes' && r.checked){
+          detailBox.classList.add('show');
+        } else if (r.checked && r.value !== 'Yes'){
+          detailBox.classList.remove('show');
+        }
+      }
+    });
+  });
+});
+
+// ---------- Signature pads ----------
+const signaturePads = {};
+
+function initSignaturePad(canvas){
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let hasDrawn = false;
+
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return; // still hidden, nothing to measure yet
+    const ratio = window.devicePixelRatio || 1;
+
+    // Snapshot via an offscreen canvas (synchronous) rather than toDataURL + Image
+    // (async) — the async version raced with rapid resize events (e.g. a mobile
+    // keyboard opening/closing) and could capture a blank canvas mid-redraw,
+    // silently wiping the signature while hasDrawn stayed true.
+    let snapshot = null;
+    if (hasDrawn && canvas.width > 0 && canvas.height > 0){
+      snapshot = document.createElement('canvas');
+      snapshot.width = canvas.width;
+      snapshot.height = canvas.height;
+      snapshot.getContext('2d').drawImage(canvas, 0, 0);
+    }
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.strokeStyle = '#f5f5f3';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (snapshot){
+      ctx.drawImage(snapshot, 0, 0, rect.width, rect.height);
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches && e.touches.length){
+      return {x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top};
+    }
+    return {x: e.clientX - rect.left, y: e.clientY - rect.top};
+  }
+
+  function start(e){
+    drawing = true;
+    hasDrawn = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    e.preventDefault();
+  }
+  function move(e){
+    if (!drawing) return;
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  }
+  function end(){ drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('mouseleave', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+
+  return {
+    canvas, ctx,
+    isEmpty: () => !hasDrawn,
+    clear: () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    },
+    getDataUrl: () => hasDrawn ? canvas.toDataURL('image/png') : null,
+    resize: resize
+  };
+}
+
+document.querySelectorAll('[data-sig-canvas]').forEach(canvas => {
+  const key = canvas.dataset.sigCanvas;
+  signaturePads[key] = initSignaturePad(canvas);
+});
+
+document.querySelectorAll('[data-clear-for]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.clearFor;
+    if (signaturePads[key]) signaturePads[key].clear();
+  });
+});
+
+// ---------- Step navigation ----------
+let currentStep = 1;
+
+function updateProgress(){
+  const pct = Math.round(((currentStep - 1) / (TOTAL_STEPS - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressText').textContent = `Step ${currentStep} of ${TOTAL_STEPS} — ${stepLabels[currentStep-1]}`;
+}
+
+function showStep(n){
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`.step[data-step="${n}"]`);
+  if (target) target.classList.add('active');
+
+  if (n === 'success'){
+    document.getElementById('navRow').style.display = 'none';
+    document.getElementById('progressText').textContent = 'Complete';
+    document.getElementById('progressText').classList.add('is-complete');
+    document.getElementById('progressPct').textContent = '100%';
+    document.getElementById('progressPct').classList.add('is-complete');
+    document.getElementById('progressFill').style.width = '100%';
+    window.scrollTo({top: 0, behavior:'smooth'});
+    return;
+  }
+
+  document.getElementById('navRow').style.display = 'flex';
+  document.getElementById('backBtn').style.display = (n === 1) ? 'none' : 'inline-block';
+  document.getElementById('nextBtn').style.display = (n === TOTAL_STEPS) ? 'none' : 'inline-block';
+  document.getElementById('submitBtn').style.display = (n === TOTAL_STEPS) ? 'inline-block' : 'none';
+
+  // Re-measure any signature canvases now visible, since canvases inside a
+  // previously-hidden (display:none) step have no real width/height until shown.
+  if (target){
+    target.querySelectorAll('[data-sig-canvas]').forEach(canvas => {
+      const key = canvas.dataset.sigCanvas;
+      if (signaturePads[key]) signaturePads[key].resize();
+    });
+  }
+
+  if (n === TOTAL_STEPS) buildReview();
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function validateStep(n){
+  const stepEl = document.querySelector(`.step[data-step="${n}"]`);
+  let valid = true;
+
+  stepEl.querySelectorAll('.field-group[data-required], .sig-wrap[data-required]').forEach(group => {
+    group.classList.remove('error');
+
+    if (group.dataset.yn){
+      const checked = group.querySelector('input[type="radio"]:checked');
+      if (!checked){ group.classList.add('error'); valid = false; return; }
+      if (group.hasAttribute('data-detail-required') && checked.value === 'Yes'){
+        const detailBox = document.querySelector(`[data-detail-for="${checked.name}"]`);
+        const textarea = detailBox ? detailBox.querySelector('textarea') : null;
+        if (!textarea || !textarea.value.trim()){ group.classList.add('error'); valid = false; }
+      }
+      return;
+    }
+    if (group.dataset.sig){
+      const key = group.dataset.sig;
+      if (signaturePads[key] && signaturePads[key].isEmpty()){
+        group.classList.add('error'); valid = false;
+      }
+      return;
+    }
+    const input = group.querySelector('input, textarea, select');
+    if (input){
+      if (input.type === 'checkbox'){
+        if (!input.checked){
+          group.classList.add('error'); valid = false;
+        }
+      } else if (!input.value || !input.value.trim()){
+        group.classList.add('error'); valid = false;
+      } else if (input.type === 'email'){
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!re.test(input.value)){ group.classList.add('error'); valid = false; }
+      }
+    }
+  });
+
+  stepEl.querySelectorAll('.matrix[data-required]').forEach(matrix => {
+    matrix.classList.remove('error');
+    const errorEl = document.getElementById(matrix.id + 'Error');
+    if (errorEl) errorEl.classList.remove('show');
+
+    const namePrefix = matrix.dataset.matrixName;
+    const detailGroup = document.querySelector(`[data-detail-required-if="${namePrefix}"]`);
+    if (detailGroup) detailGroup.classList.remove('error');
+
+    // Collapsed via the "none of the below apply to me" toggle — already filled in, skip.
+    if (matrix.style.display === 'none') return;
+
+    let anyUnanswered = false;
+    let anyYes = false;
+    matrix.querySelectorAll('.matrix-row:not(.head)').forEach(row => {
+      row.classList.remove('error');
+      const checked = row.querySelector('input[type="radio"]:checked');
+      if (!checked){
+        row.classList.add('error');
+        anyUnanswered = true;
+      } else if (checked.value === 'Yes'){
+        anyYes = true;
+      }
+    });
+
+    if (anyUnanswered){
+      matrix.classList.add('error');
+      if (errorEl) errorEl.classList.add('show');
+      valid = false;
+    }
+
+    if (anyYes && detailGroup){
+      const textarea = detailGroup.querySelector('textarea');
+      if (!textarea || !textarea.value.trim()){
+        detailGroup.classList.add('error');
+        valid = false;
+      }
+    }
+  });
+
+  stepEl.querySelectorAll('[data-required-if-any-yes]').forEach(group => {
+    group.classList.remove('error');
+    const groupName = group.dataset.requiredIfAnyYes;
+    const anyYes = Array.from(stepEl.querySelectorAll(`[data-yn-group="${groupName}"]`))
+      .some(g => {
+        const checked = g.querySelector('input[type="radio"]:checked');
+        return checked && checked.value === 'Yes';
+      });
+    if (anyYes){
+      const textarea = group.querySelector('textarea');
+      if (!textarea || !textarea.value.trim()){
+        group.classList.add('error');
+        valid = false;
+      }
+    }
+  });
+
+  if (!valid){
+    const firstError = stepEl.querySelector('.error');
+    if (firstError) firstError.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  return valid;
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (!validateStep(currentStep)) return;
+  if (currentStep < TOTAL_STEPS){
+    showConfetti();
+    currentStep++;
+    showStep(currentStep);
+    updateProgress();
+  }
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (currentStep > 1){
+    currentStep--;
+    showStep(currentStep);
+    updateProgress();
+  }
+});
+
+// ---------- Review builder ----------
+function fieldVal(name){
+  const el = document.querySelector(`[name="${name}"]`);
+  if (!el) return '';
+  return el.value || '';
+}
+function radioVal(name){
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '—';
+}
+
+function buildReview(){
+  const c = document.getElementById('reviewContainer');
+  c.innerHTML = '';
+
+  function section(title, rows){
+    const div = document.createElement('div');
+    div.className = 'review-section';
+    let html = `<div class="review-head">${title}</div>`;
+    rows.forEach(([k,v]) => {
+      html += `<div class="review-row"><div class="rk">${k}</div><div class="rv">${v || '—'}</div></div>`;
+    });
+    div.innerHTML = html;
+    c.appendChild(div);
+  }
+
+  section('Personal details', [
+    ['Name', `${fieldVal('firstName')} ${fieldVal('lastName')}`],
+    ['Date of birth', fieldVal('dob')],
+    ['Mobile', fieldVal('mobile')],
+    ['Address', `${fieldVal('address')}, ${fieldVal('city')} ${fieldVal('postcode')}`],
+    ['Email', fieldVal('email')]
+  ]);
+
+  section('Emergency contact', [
+    ['Name', `${fieldVal('ecFirstName')} ${fieldVal('ecLastName')}`],
+    ['Relationship', fieldVal('ecRelationship')],
+    ['Mobile', fieldVal('ecMobile')],
+    ['Email', fieldVal('ecEmail')]
+  ]);
+
+  const healthSigData = signaturePads.healthSig ? signaturePads.healthSig.getDataUrl() : null;
+  section('Health declaration', [
+    ['Height / weight', `${fieldVal('height')} cm / ${fieldVal('weight')} kg`],
+    ['Health/capacity concern', radioVal('capacityYN')],
+    ['Existing/pre-existing condition', radioVal('existingConditionYN')],
+    ['Medication affecting duties', radioVal('medicationYN')],
+    ['Declared name', fieldVal('healthDeclName')],
+    ['Date', fieldVal('healthDeclDate')],
+    ['Signature', healthSigData ? `<img class="review-sig-img" src="${healthSigData}">` : '—']
+  ]);
+
+  const driverSigData = signaturePads.driverSig ? signaturePads.driverSig.getDataUrl() : null;
+  section('Motor vehicle driver declaration', [
+    ['Name', `${fieldVal('dlGivenName')} ${fieldVal('dlSurname')}`],
+    ['Licence number', fieldVal('dlNumber')],
+    ['Class', fieldVal('dlClass')],
+    ['Expiry', fieldVal('dlExpiry')],
+    ['5yr accident/claim', radioVal('accidentClaimYN')],
+    ['5yr offence/conviction', radioVal('drivingOffenceYN')],
+    ['Date', fieldVal('driverDeclDate')],
+    ['Signature', driverSigData ? `<img class="review-sig-img" src="${driverSigData}">` : '—']
+  ]);
+}
+
+// ---------- Save contacts to phone (vCard) ----------
+function downloadVCard(name, title, phone, email){
+  const nameParts = name.split(' ');
+  const lastName = nameParts.length > 1 ? nameParts.pop() : '';
+  const firstName = nameParts.join(' ');
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${lastName};${firstName};;;`,
+    `FN:${name}`,
+    'ORG:Gritty Contracting',
+    `TITLE:${title}`,
+    `TEL;TYPE=CELL:${phone}`,
+    `EMAIL:${email}`,
+    'URL:https://grittycontracting.net.au',
+    'END:VCARD'
+  ].join('\r\n');
+
+  // Mobile Safari/Chrome don't reliably honour the `download` attribute on
+  // blob: URLs — a data: URI with the vcard MIME type is handled natively
+  // (triggers the "Add Contact" prompt) across both desktop and mobile.
+  const dataUri = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+  const a = document.createElement('a');
+  a.href = dataUri;
+  a.download = `${name.replace(/\s+/g, '-')}.vcf`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+document.querySelectorAll('[data-vcard]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    downloadVCard(btn.dataset.vcardName, btn.dataset.vcardTitle, btn.dataset.vcardPhone, btn.dataset.vcardEmail);
+  });
+});
+
+// ---------- Downloadable summary (PDF) ----------
+function getSummarySections(){
+  const sections = [];
+  function section(title, rows){ sections.push({title, rows}); }
+
+  section('Personal details', [
+    ['Name', `${fieldVal('firstName')} ${fieldVal('lastName')}`],
+    ['Date of birth', fieldVal('dob')],
+    ['Mobile', fieldVal('mobile')],
+    ['Address', `${fieldVal('address')}, ${fieldVal('city')} ${fieldVal('postcode')}`],
+    ['Email', fieldVal('email')]
+  ]);
+
+  section('Emergency contact', [
+    ['Name', `${fieldVal('ecFirstName')} ${fieldVal('ecLastName')}`],
+    ['Relationship', fieldVal('ecRelationship')],
+    ['Mobile', fieldVal('ecMobile')],
+    ['Email', fieldVal('ecEmail')]
+  ]);
+
+  section('Health declaration', [
+    ['Height / weight', `${fieldVal('height')} cm / ${fieldVal('weight')} kg`],
+    ['Health/capacity concern', radioVal('capacityYN')],
+    ['Existing/pre-existing condition', radioVal('existingConditionYN')],
+    ['Medication affecting duties', radioVal('medicationYN')],
+    ['Declared name', fieldVal('healthDeclName')],
+    ['Date', fieldVal('healthDeclDate')],
+    ['Signature', signaturePads.healthSig && !signaturePads.healthSig.isEmpty() ? 'Signed' : '—']
+  ]);
+
+  section('Motor vehicle driver declaration', [
+    ['Name', `${fieldVal('dlGivenName')} ${fieldVal('dlSurname')}`],
+    ['Licence number', fieldVal('dlNumber')],
+    ['Class', fieldVal('dlClass')],
+    ['Expiry', fieldVal('dlExpiry')],
+    ['5yr accident/claim', radioVal('accidentClaimYN')],
+    ['5yr offence/conviction', radioVal('drivingOffenceYN')],
+    ['Date', fieldVal('driverDeclDate')],
+    ['Signature', signaturePads.driverSig && !signaturePads.driverSig.isEmpty() ? 'Signed' : '—']
+  ]);
+
+  return sections;
+}
+
+document.getElementById('downloadAnswersBtn').addEventListener('click', () => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit: 'pt', format: 'a4'});
+  const marginX = 48;
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const maxWidth = pageWidth - marginX * 2;
+  let y = 56;
+
+  function ensureSpace(needed){
+    if (y + needed > pageHeight - 48){
+      doc.addPage();
+      y = 56;
+    }
+  }
+
+  function writeLine(text, {bold = false, size = 10.5, gap = 14, color = '#1a1a1a'} = {}){
+    doc.setFont('helvetica', bold ? 'bold' : 'normal');
+    doc.setFontSize(size);
+    doc.setTextColor(color);
+    const wrapped = doc.splitTextToSize(text, maxWidth);
+    wrapped.forEach(line => {
+      ensureSpace(gap);
+      doc.text(line, marginX, y);
+      y += gap;
+    });
+  }
+
+  writeLine('GRITTY CONTRACTING — NEW STARTER ONBOARDING', {bold: true, size: 14, gap: 22});
+  writeLine(`Submitted: ${new Date().toLocaleString('en-AU')}`, {size: 9.5, gap: 20, color: '#666666'});
+
+  getSummarySections().forEach(({title, rows}) => {
+    ensureSpace(30);
+    y += 6;
+    writeLine(title.toUpperCase(), {bold: true, size: 11.5, gap: 16});
+    rows.forEach(([k, v]) => writeLine(`${k}: ${v || '—'}`, {size: 10}));
+  });
+
+  const nameSlug = `${fieldVal('firstName')}-${fieldVal('lastName')}`.trim().replace(/\s+/g, '-') || 'onboarding';
+  doc.save(`Gritty-Onboarding-${nameSlug}.pdf`);
+});
+
+// ---------- Step-advance confetti ----------
+function showConfetti(){
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  document.body.appendChild(layer);
+
+  const colours = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#f3722c', '#43c6e0'];
+  for (let i = 0; i < 40; i++){
+    const el = document.createElement('span');
+    el.className = 'confetti-piece';
+    el.style.left = `${Math.random() * 100}%`;
+    el.style.background = colours[Math.floor(Math.random() * colours.length)];
+    el.style.width = `${6 + Math.random() * 6}px`;
+    el.style.height = `${10 + Math.random() * 8}px`;
+    el.style.animationDelay = `${Math.random() * 200}ms`;
+    el.style.animationDuration = `${1.1 + Math.random() * 0.6}s`;
+    layer.appendChild(el);
+  }
+
+  setTimeout(() => layer.remove(), 2000);
+}
+
+// ---------- Submit sparkles ----------
+function showSparkles(){
+  const layer = document.createElement('div');
+  layer.className = 'sparkle-layer';
+  document.body.appendChild(layer);
+
+  const glyphs = ['✦', '✧', '✶', '✷', '★'];
+  const colours = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#f3722c', '#43c6e0'];
+  for (let i = 0; i < 36; i++){
+    const el = document.createElement('span');
+    el.className = 'sparkle';
+    el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    el.style.color = colours[Math.floor(Math.random() * colours.length)];
+    el.style.left = `${Math.random() * 100}%`;
+    el.style.top = `${Math.random() * 100}%`;
+    el.style.fontSize = `${12 + Math.random() * 18}px`;
+    el.style.animationDelay = `${Math.random() * 500}ms`;
+    layer.appendChild(el);
+  }
+  // No removal — sparkles stay on screen permanently once submitted.
+}
+
+// ---------- Submit ----------
+// Portfolio demo build — submission never leaves the browser, by design.
+// The real build posts this same payload to a Power Automate webhook.
+document.getElementById('submitBtn').addEventListener('click', () => {
+  if (!validateStep(TOTAL_STEPS)) return;
+
+  const formEl = document.getElementById('onboardingForm');
+  const formData = new FormData(formEl);
+  const payload = {};
+  formData.forEach((v,k) => { payload[k] = v; });
+
+  // Health condition matrix
+  payload.healthConditions = healthConditions.map((label, i) => ({
+    label, answer: radioVal(`cond_${i}`)
+  }));
+  payload.difficulties = difficultyItems.map((label, i) => ({
+    label, answer: radioVal(`diff_${i}`)
+  }));
+
+  // Signatures as base64 PNG
+  payload.healthSignature = signaturePads.healthSig ? signaturePads.healthSig.getDataUrl() : null;
+  payload.driverSignature = signaturePads.driverSig ? signaturePads.driverSig.getDataUrl() : null;
+
+  payload.submittedAt = new Date().toISOString();
+
+  console.log('Demo payload (never submitted anywhere):', payload);
+  showSparkles();
+  showStep('success');
+});
+
+if (new URLSearchParams(location.search).get('preview') === 'success'){
+  showSparkles();
+  showStep('success');
+} else {
+  updateProgress();
+  showStep(1);
+}
+</script>
+</body>
+</html>
