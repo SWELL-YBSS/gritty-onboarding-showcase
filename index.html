@@ -520,6 +520,12 @@
     border:1px solid var(--line);
   }
   .btn-secondary:hover{color:var(--white);border-color:var(--white);}
+  .btn-skip{
+    background:transparent;
+    color:#ffb020;
+    border:1px dashed #ffb020;
+  }
+  .btn-skip:hover{background:#ffb020;color:#201400;}
   .btn:disabled{opacity:0.4;cursor:not-allowed;}
   .nav-spacer{flex:1;}
 
@@ -1185,6 +1191,7 @@
     <div class="nav-row" id="navRow">
       <button type="button" class="btn btn-secondary" id="backBtn">Back</button>
       <div class="nav-spacer"></div>
+      <button type="button" class="btn btn-skip" id="skipBtn">Skip page &rarr;</button>
       <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
       <button type="button" class="btn btn-primary" id="submitBtn" style="display:none;">Submit form</button>
     </div>
@@ -1417,6 +1424,7 @@ function showStep(n){
 
   document.getElementById('navRow').style.display = 'flex';
   document.getElementById('backBtn').style.display = (n === 1) ? 'none' : 'inline-block';
+  document.getElementById('skipBtn').style.display = (n === TOTAL_STEPS) ? 'none' : 'inline-block';
   document.getElementById('nextBtn').style.display = (n === TOTAL_STEPS) ? 'none' : 'inline-block';
   document.getElementById('submitBtn').style.display = (n === TOTAL_STEPS) ? 'inline-block' : 'none';
 
@@ -1540,6 +1548,15 @@ document.getElementById('nextBtn').addEventListener('click', () => {
   if (!validateStep(currentStep)) return;
   if (currentStep < TOTAL_STEPS){
     showConfetti();
+    currentStep++;
+    showStep(currentStep);
+    updateProgress();
+  }
+});
+
+// Demo-only: jump to the next page without filling anything in or validating.
+document.getElementById('skipBtn').addEventListener('click', () => {
+  if (currentStep < TOTAL_STEPS){
     currentStep++;
     showStep(currentStep);
     updateProgress();
